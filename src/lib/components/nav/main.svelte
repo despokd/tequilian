@@ -1,50 +1,45 @@
 <script>
 	import { _ } from '$lib/i18n';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { showMainNav } from '$lib/components/nav/store.js';
 	import Hamburger from '$lib/components/nav/hamburger.svelte';
-
-	let showMainNavValue;
-
-	showMainNav.subscribe((value) => {
-		showMainNavValue = value;
-	});
 </script>
 
 <div class="main-nav">
 	<Hamburger />
-	<nav class={showMainNavValue ? 'show' : ''}>
+	<nav class={{ show: $showMainNav }}>
 		<ul>
-			<li class:active={$page.url.pathname == '/links' || $page.url.pathname.includes('/links/')}>
-				<a sveltekit:prefetch href="/links" title={$_('header.links')}>{$_('header.links')}</a>
+			<li
+				class={{ active: page.url.pathname == '/links' || page.url.pathname.includes('/links/') }}
+			>
+				<a href="/links" title={$_('header.links')}>{$_('header.links')}</a>
 			</li>
 			<li
-				class:active={$page.url.pathname == '/snippets' ||
-					$page.url.pathname.includes('/snippets/')}
+				class={{
+					active: page.url.pathname == '/snippets' || page.url.pathname.includes('/snippets/')
+				}}
 			>
-				<a sveltekit:prefetch href="/snippets" title={$_('header.snippets')}
-					>{$_('header.snippets')}</a
-				>
+				<a href="/snippets" title={$_('header.snippets')}>{$_('header.snippets')}</a>
 			</li>
-			<li class:active={$page.url.pathname === '/imprint'}>
-				<a sveltekit:prefetch href="/imprint" title={$_('header.imprint')}>{$_('header.imprint')}</a
-				>
+			<li class={{ active: page.url.pathname === '/imprint' }}>
+				<a href="/imprint" title={$_('header.imprint')}>{$_('header.imprint')}</a>
 			</li>
 			<li>
 				<a
 					href="https://kdomaratius.de"
 					target="_blank"
 					rel="noreferrer"
-					title={$_('header.aboutMe')}>{$_('header.aboutMe')}</a
+					title={$_('header.aboutMe')}
 				>
+					{$_('header.aboutMe')}
+				</a>
 			</li>
 		</ul>
 	</nav>
 </div>
 
 <style lang="scss">
-	@import '../../../scss/variables.scss';
-	@import '../../../scss/abstract.scss';
+	@use '../../../scss/abstract' as *;
 
 	nav {
 		ul {

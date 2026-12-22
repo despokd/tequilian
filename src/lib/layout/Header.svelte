@@ -1,5 +1,4 @@
 <script>
-	import { _ } from '$lib/i18n';
 	import SiteLogo from '$lib/components/base/site-logo.svelte';
 	import Nav from '$lib/components/nav/main.svelte';
 </script>
@@ -7,14 +6,14 @@
 <header>
 	<div class="container">
 		<SiteLogo />
-		<div class="spacer" />
+		<div class="spacer"></div>
 		<Nav />
 	</div>
 </header>
 
 <style lang="scss">
-	@import '../../scss/abstract.scss';
-	@import '../../scss/variables.scss';
+	@use '../../scss/abstract' as *;
+	@use '../../scss/variables' as *;
 
 	header {
 		position: sticky;

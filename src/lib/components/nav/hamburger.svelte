@@ -1,23 +1,23 @@
 <script>
-	import { _ } from '$lib/i18n';
 	import { showMainNav } from '$lib/components/nav/store.js';
 
+	/** @param {Event & { currentTarget: HTMLInputElement }} event */
 	const toggleMainNav = (event) => {
-		showMainNav.set(event.target.checked);
+		showMainNav.set(event.currentTarget.checked);
 	};
 </script>
 
 <div class="hamburger-button">
-	<input type="checkbox" id="toggle-menu" class="toggle-menu" on:change={toggleMainNav} />
+	<input type="checkbox" id="toggle-menu" class="toggle-menu" onchange={toggleMainNav} />
 	<label for="toggle-menu" class="toggle-handle hamburger hamburger--spring">
 		<span class="hamburger-box">
-			<span class="hamburger-inner" />
+			<span class="hamburger-inner"></span>
 		</span>
 	</label>
 </div>
 
 <style lang="scss">
-	@import '../../../scss/abstract.scss';
+	@use '../../../scss/abstract' as *;
 
 	$color: color('text');
 
@@ -47,7 +47,9 @@
 	.hamburger {
 		padding-inline: 1rem;
 		cursor: pointer;
-		transition: opacity, filter 150ms linear;
+		transition:
+			opacity,
+			filter 150ms linear;
 		text-transform: none;
 		background-color: transparent;
 		border: 0;
@@ -66,13 +68,15 @@
 			transition: background-color 0s linear 0.15s;
 			&:before {
 				top: 8px;
-				transition: top 0.12s cubic-bezier(0.33333, 0.66667, 0.66667, 1) 0.3s,
+				transition:
+					top 0.12s cubic-bezier(0.33333, 0.66667, 0.66667, 1) 0.3s,
 					transform 0.15s cubic-bezier(0.55, 0.055, 0.675, 0.19),
 					-webkit-transform 0.15s cubic-bezier(0.55, 0.055, 0.675, 0.19);
 			}
 			&:after {
 				top: 16px;
-				transition: top 0.3s cubic-bezier(0.33333, 0.66667, 0.66667, 1) 0.3s,
+				transition:
+					top 0.3s cubic-bezier(0.33333, 0.66667, 0.66667, 1) 0.3s,
 					transform 0.15s cubic-bezier(0.55, 0.055, 0.675, 0.19),
 					-webkit-transform 0.15s cubic-bezier(0.55, 0.055, 0.675, 0.19);
 			}
@@ -111,7 +115,8 @@
 
 			&:before {
 				top: 0;
-				transition: top 0.12s cubic-bezier(0.33333, 0, 0.66667, 0.33333) 0.18s,
+				transition:
+					top 0.12s cubic-bezier(0.33333, 0, 0.66667, 0.33333) 0.18s,
 					transform 0.15s cubic-bezier(0.215, 0.61, 0.355, 1) 0.32s,
 					-webkit-transform 0.15s cubic-bezier(0.215, 0.61, 0.355, 1) 0.32s;
 				-webkit-transform: translate3d(0, 8px, 0) rotate(45deg);
@@ -119,7 +124,8 @@
 			}
 			&:after {
 				top: 0;
-				transition: top 0.3s cubic-bezier(0.33333, 0, 0.66667, 0.33333),
+				transition:
+					top 0.3s cubic-bezier(0.33333, 0, 0.66667, 0.33333),
 					transform 0.15s cubic-bezier(0.215, 0.61, 0.355, 1) 0.32s,
 					-webkit-transform 0.15s cubic-bezier(0.215, 0.61, 0.355, 1) 0.32s;
 				transform: translate3d(0, 8px, 0) rotate(-45deg);

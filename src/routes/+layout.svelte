@@ -4,6 +4,8 @@
 	import Footer from '$lib/layout/Footer.svelte';
 	import '../scss/_app.scss';
 
+	let { children } = $props();
+
 	setupI18n();
 </script>
 
@@ -12,9 +14,6 @@
 <p class="h0">- - Site preview</p>
 
 <main>
-	<slot />
+	{@render children()}
 </main>
 <Footer />
-
-<style lang="scss">
-</style>

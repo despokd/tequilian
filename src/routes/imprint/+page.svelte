@@ -1,4 +1,4 @@
-<script context="module">
+<script>
 	import { _ } from '$lib/i18n';
 	import Meta from '$lib/components/Meta.svelte';
 </script>

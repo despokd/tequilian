@@ -1,6 +1,7 @@
 /**
  * Abstract
  */
+@use 'sass:color';
 
 /*
  * Select all headings
@@ -10,12 +11,8 @@
 	@if $from == $to {
 		@return '#{$before} h#{$from}#{$after}, #{$before} .h#{$from}#{$after}';
 	} @else {
-		@return '#{$before} h#{$from}#{$after}, #{$before} .h#{$from}#{$after}, '+headings(
-				$before,
-				$from + 1,
-				$to,
-				$after
-			);
+		@return '#{$before} h#{$from}#{$after}, #{$before} .h#{$from}#{$after}, ' +
+			headings($before, $from + 1, $to, $after);
 	}
 }
 
@@ -24,10 +21,10 @@
  * @link https://stackoverflow.com/a/71149590/10036524
  */
 @mixin define-color($title, $color) {
-	--#{$title}-h: #{hue($color)};
-	--#{$title}-l: #{lightness($color)};
-	--#{$title}-s: #{saturation($color)};
-	--#{$title}-a: #{alpha($color)};
+	--#{$title}-h: #{color.channel($color, 'hue', $space: hsl)};
+	--#{$title}-l: #{color.channel($color, 'lightness', $space: hsl)};
+	--#{$title}-s: #{color.channel($color, 'saturation', $space: hsl)};
+	--#{$title}-a: #{color.channel($color, 'alpha')};
 }
 
 /*

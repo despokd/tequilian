@@ -1,36 +1,27 @@
 <script>
 	import { _ } from '$lib/i18n';
 
-	export let preview = null,
-		title = 'TBA',
-		url = 'coming-soon',
-		tags = [],
-		date = 'now';
+	import { formatDate, tagPreview } from '$lib/snippet-meta.js';
 
-	date = new Date(date);
-	let dateFormatted = date.toLocaleDateString($_('id'), {
-		month: 'long',
-		day: 'numeric',
-		year: 'numeric'
-	});
+	let { preview = null, title = 'TBA', url = 'coming-soon', tags = [], date = 'now' } = $props();
 
-	if (!preview && tags.length > 0) {
-		preview = '/thumbnails/tags/' + tags[0].toLowerCase().replace(' ', '-') + '.png';
-	}
+	let parsedDate = $derived(new Date(date));
+	let dateFormatted = $derived(formatDate(parsedDate, $_('id')));
+	let image = $derived(preview || tagPreview(tags) || '/social-preview.png');
 </script>
 
 <div class="card">
 	<a href={url}>
 		<header>
-			<img src={preview ? preview : '/social-preview.png'} alt="" />
+			<img src={image} alt="" />
 		</header>
 		<main>
 			<h3>{title}</h3>
 		</main>
 		<footer>
 			<ul>
-				<li><time datetime={date}>{dateFormatted}</time></li>
-				{#each tags as tag}
+				<li><time datetime={parsedDate.toISOString()}>{dateFormatted}</time></li>
+				{#each tags as tag (tag)}
 					<li>{tag}</li>
 				{/each}
 			</ul>
@@ -39,7 +30,7 @@
 </div>
 
 <style lang="scss">
-	@import '../../../scss/abstract.scss';
+	@use '../../../scss/abstract' as *;
 
 	a {
 		text-decoration: none;

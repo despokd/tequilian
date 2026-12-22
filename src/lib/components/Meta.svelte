@@ -1,13 +1,17 @@
 <script>
 	import { _ } from '$lib/i18n';
 
-	export let description,
+	let {
+		description: pageDescription = undefined,
 		url = 'https://tequilian.de/',
-		title,
-		imageUrl = 'https://tequilian.de/social-preview.png';
+		title: pageTitle = undefined,
+		imageUrl = 'https://tequilian.de/social-preview.png'
+	} = $props();
 
-	description = description ? description : $_('general.description');
-	title = title ? title + ' - ' + $_('general.title') : $_('general.title');
+	const siteVerification = import.meta.env.GOOGLE_SITE_VERIFICATION;
+
+	let description = $derived(pageDescription || $_('general.description'));
+	let title = $derived(pageTitle ? pageTitle + ' - ' + $_('general.title') : $_('general.title'));
 </script>
 
 <svelte:head>
@@ -15,8 +19,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<link rel="manifest" crossorigin="use-credentials" href="/site.webmanifest" />
 
-	{#if process.env.GOOGLE_SITE_VERIFICATION}
-		<meta name="google-site-verification" content={process.env.GOOGLE_SITE_VERIFICATION} />
+	{#if siteVerification}
+		<meta name="google-site-verification" content={siteVerification} />
 	{/if}
 
 	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

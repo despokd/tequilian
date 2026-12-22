@@ -1,6 +1,9 @@
 /**
  * Global
  */
+@use 'variables' as *;
+@use 'abstract' as *;
+
 :root {
 	color-scheme: dark light;
 	@include define-color('primary', #d30082);

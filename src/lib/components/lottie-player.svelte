@@ -1,18 +1,26 @@
 <script>
-	export let src,
-		height,
-		width,
+	import { onMount } from 'svelte';
+
+	let {
+		src,
+		height = undefined,
+		width = undefined,
 		background = 'transparent',
 		speed = '1',
 		autoplay = true,
 		loop = false,
-		renderer = 'svg';
+		renderer = 'svg'
+	} = $props();
+
+	// The web component touches `window`, so register it in the browser only
+	let ready = $state(false);
+	onMount(async () => {
+		await import('@lottiefiles/lottie-player');
+		ready = true;
+	});
 </script>
 
-<svelte:head>
-	<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-</svelte:head>
-
-{#if src}
-	<lottie-player {src} {background} {autoplay} {loop} {renderer} {height} {width} {speed} />
+{#if src && ready}
+	<lottie-player {src} {background} {autoplay} {loop} {renderer} {height} {width} {speed}
+	></lottie-player>
 {/if}
