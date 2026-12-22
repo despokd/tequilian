@@ -1,8 +1,10 @@
+import { get as getSnippets } from './api/snippets.json.js';
+
 let website = 'https://tequilian.de';
 
 export async function get() {
     let snippets = [];
-    snippets = await fetch(website + '/api/snippets.json').then(res => res.json());
+    snippets = (await getSnippets()).body;
     const pages = [`snippets`, `links`, `imprint`]
 
     const body = sitemap(snippets, pages)
