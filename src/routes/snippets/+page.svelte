@@ -1,7 +1,7 @@
 <script>
-	import { _ } from '$lib/i18n';
-	import Meta from '$lib/components/Meta.svelte';
-	import Card from '$lib/components/cards/snippet.svelte';
+	import { _ } from '#lib/i18n.js';
+	import Meta from '#lib/components/Meta.svelte';
+	import Card from '#lib/components/cards/snippet.svelte';
 
 	let { data } = $props();
 </script>

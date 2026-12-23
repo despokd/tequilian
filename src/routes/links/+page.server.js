@@ -1,4 +1,4 @@
-import { fetchAllLinkMetadata } from '$lib/link-preview.js';
+import { fetchAllLinkMetadata } from '#lib/link-preview.js';
 import links from './data.json';
 
 export async function load({ fetch }) {

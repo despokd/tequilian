@@ -3,6 +3,9 @@
 	"homepage": "https://tequilian.de/",
 	"version": "3.2.0",
 	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
 	"engines": {
 		"node": ">=22.17"
 	},

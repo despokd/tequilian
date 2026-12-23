@@ -1,7 +1,7 @@
 <script>
-	import { _ } from '$lib/i18n';
+	import { _ } from '#lib/i18n.js';
 
-	import { formatDate, tagPreview } from '$lib/snippet-meta.js';
+	import { formatDate, tagPreview } from '#lib/snippet-meta.js';
 
 	let { preview = null, title = 'TBA', url = 'coming-soon', tags = [], date = 'now' } = $props();
 

@@ -1,4 +1,4 @@
-import { getSnippets } from '$lib/snippets.js';
+import { getSnippets } from '#lib/snippets.js';
 
 export function load() {
 	return { snippets: getSnippets() };

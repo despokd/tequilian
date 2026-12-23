@@ -1,7 +1,7 @@
 <script>
-	import { setupI18n } from '$lib/i18n';
-	import Header from '$lib/layout/Header.svelte';
-	import Footer from '$lib/layout/Footer.svelte';
+	import { setupI18n } from '#lib/i18n.js';
+	import Header from '#lib/layout/Header.svelte';
+	import Footer from '#lib/layout/Footer.svelte';
 	import '../scss/_app.scss';
 
 	let { children } = $props();

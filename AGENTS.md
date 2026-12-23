@@ -21,7 +21,8 @@ All SvelteKit and mdsvex config lives in `vite.config.js`. SvelteKit 3 ignores `
 ## Components
 
 - Write runes: `$props`, `$state`, `$derived`, `onclick`, `{@render children()}`, `class={{ active: ... }}` and `page` from `$app/state`. SvelteKit 3 removed `$app/stores`.
-- Translations come from `$_` in `$lib/i18n` (svelte-i18n store).
+- Import from `src/lib` as `#lib/<file>` with the extension (Node subpath import in `package.json`). SvelteKit 3 removed `$lib`.
+- Translations come from `$_` in `#lib/i18n.js` (svelte-i18n store).
 - Build-time values reach the client only through `define` in `vite.config.js` (for example `import.meta.env.GOOGLE_SITE_VERIFICATION`).
 
 ## Link previews

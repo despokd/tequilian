@@ -1,7 +1,7 @@
 <script>
-	import { _ } from '$lib/i18n';
-	import Meta from '$lib/components/Meta.svelte';
-	import { formatDate, tagPreview } from '$lib/snippet-meta.js';
+	import { _ } from '#lib/i18n.js';
+	import Meta from '#lib/components/Meta.svelte';
+	import { formatDate, tagPreview } from '#lib/snippet-meta.js';
 
 	let { title = 'Snippet', date = 'now', tags = [], preview = null, children } = $props();
 

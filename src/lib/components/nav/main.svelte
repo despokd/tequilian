@@ -1,8 +1,8 @@
 <script>
-	import { _ } from '$lib/i18n';
+	import { _ } from '#lib/i18n.js';
 	import { page } from '$app/state';
-	import { showMainNav } from '$lib/components/nav/store.js';
-	import Hamburger from '$lib/components/nav/hamburger.svelte';
+	import { showMainNav } from '#lib/components/nav/store.js';
+	import Hamburger from '#lib/components/nav/hamburger.svelte';
 </script>
 
 <div class="main-nav">

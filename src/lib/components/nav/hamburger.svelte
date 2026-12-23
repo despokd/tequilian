@@ -1,5 +1,5 @@
 <script>
-	import { showMainNav } from '$lib/components/nav/store.js';
+	import { showMainNav } from '#lib/components/nav/store.js';
 
 	/** @param {Event & { currentTarget: HTMLInputElement }} event */
 	const toggleMainNav = (event) => {

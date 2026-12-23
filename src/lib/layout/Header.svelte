@@ -1,6 +1,6 @@
 <script>
-	import SiteLogo from '$lib/components/base/site-logo.svelte';
-	import Nav from '$lib/components/nav/main.svelte';
+	import SiteLogo from '#lib/components/base/site-logo.svelte';
+	import Nav from '#lib/components/nav/main.svelte';
 </script>
 
 <header>

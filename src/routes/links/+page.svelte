@@ -1,6 +1,6 @@
 <script>
-	import { _ } from '$lib/i18n';
-	import Meta from '$lib/components/Meta.svelte';
+	import { _ } from '#lib/i18n.js';
+	import Meta from '#lib/components/Meta.svelte';
 	import { LinkPreview } from 'svelte-link-preview';
 
 	let { data } = $props();

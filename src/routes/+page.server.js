@@ -1,5 +1,5 @@
-import { getSnippets } from '$lib/snippets.js';
-import { fetchAllLinkMetadata } from '$lib/link-preview.js';
+import { getSnippets } from '#lib/snippets.js';
+import { fetchAllLinkMetadata } from '#lib/link-preview.js';
 import links from './links/data.json';
 
 export async function load({ fetch }) {
