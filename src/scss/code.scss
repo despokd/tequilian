@@ -22,6 +22,7 @@ pre[class*='language-'] {
 	overflow: auto;
 	position: relative;
 	width: 100%;
+	box-sizing: border-box;
 }
 
 :not(pre) > code[class*='language-'],
@@ -33,6 +34,11 @@ pre[class*='language-'] {
 	padding: 0.1em;
 	border-radius: 0.3em;
 	white-space: normal;
+}
+
+/* Long inline code (URLs, paths) may break anywhere instead of widening the page */
+:not(pre) > code {
+	overflow-wrap: anywhere;
 }
 
 /* Syntax tokens as rendered by mdsvex's highlighter (twinkleplop) */

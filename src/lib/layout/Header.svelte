@@ -24,13 +24,17 @@
 		min-height: 3em;
 		background-color: color('background');
 		z-index: $level-2;
+		// the closed mobile nav waits off-screen to the right; keep it from widening the page
+		overflow-x: clip;
 	}
 
 	.container {
 		flex-direction: row;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 1rem;
 		width: 100%;
+		box-sizing: border-box;
 	}
 
 	.spacer {
