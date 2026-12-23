@@ -1,6 +1,7 @@
 <script>
 	import { _ } from '#lib/i18n.js';
 	import { page } from '$app/state';
+	import { SNIPPETS_URL } from '#lib/snippets.js';
 	import { showMainNav } from '#lib/components/nav/store.js';
 	import Hamburger from '#lib/components/nav/hamburger.svelte';
 </script>
@@ -14,12 +15,8 @@
 			>
 				<a href="/links" title={$_('header.links')}>{$_('header.links')}</a>
 			</li>
-			<li
-				class={{
-					active: page.url.pathname == '/snippets' || page.url.pathname.includes('/snippets/')
-				}}
-			>
-				<a href="/snippets" title={$_('header.snippets')}>{$_('header.snippets')}</a>
+			<li>
+				<a href={SNIPPETS_URL} title={$_('header.snippets')}>{$_('header.snippets')}</a>
 			</li>
 			<li class={{ active: page.url.pathname === '/imprint' }}>
 				<a href="/imprint" title={$_('header.imprint')}>{$_('header.imprint')}</a>
