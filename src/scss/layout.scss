@@ -18,7 +18,6 @@ body {
 	padding-inline: 1rem;
 	display: flex;
 	flex-direction: column;
-	flex-wrap: wrap;
 
 	&-small {
 		max-width: 36rem;
@@ -32,7 +31,7 @@ body {
 ul.grid {
 	display: grid;
 	gap: 2rem;
-	grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
 	grid-template-rows: min-content;
 	@supports (grid-template-rows: masonry) {
 		grid-template-rows: masonry;

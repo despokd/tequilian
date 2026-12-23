@@ -1,12 +1,10 @@
 /**
  * Global
  */
-@import 'variables';
-@import 'abstract';
-@import 'fonts';
-@import 'base';
-@import 'layout';
+@use 'fonts';
+@use 'base';
+@use 'layout';
 
-@import 'utilities';
-@import 'code';
-@import 'link-preview';
+@use 'utilities';
+@use 'code';
+@use 'link-preview';

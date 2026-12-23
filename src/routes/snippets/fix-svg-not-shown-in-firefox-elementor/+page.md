@@ -12,4 +12,4 @@ img {
 }
 ```
 
-![Set min-width in Elementor with selector img](../thumbnails/snippets/elementor-svg-width.png "width: 100% alone doesn’t help")
+![Set min-width in Elementor with selector img](/thumbnails/snippets/elementor-svg-width.png "width: 100% alone doesn’t help")

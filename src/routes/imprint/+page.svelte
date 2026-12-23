@@ -1,6 +1,6 @@
-<script context="module">
-	import { _ } from '$lib/i18n';
-	import Meta from '$lib/components/Meta.svelte';
+<script>
+	import { _ } from '#lib/i18n.js';
+	import Meta from '#lib/components/Meta.svelte';
 </script>
 
 <Meta title={$_('imprint.title')} />

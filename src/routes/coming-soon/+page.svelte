@@ -1,7 +1,7 @@
-<script context="module">
-	import { _ } from '$lib/i18n';
-	import Meta from '$lib/components/Meta.svelte';
-	import LottiePlayer from '$lib/components/lottie-player.svelte';
+<script>
+	import { _ } from '#lib/i18n.js';
+	import Meta from '#lib/components/Meta.svelte';
+	import LottiePlayer from '#lib/components/lottie-player.svelte';
 </script>
 
 <Meta title={$_('comingSoon.title')} />
@@ -11,6 +11,7 @@
 		<div>
 			<h1>{$_('comingSoon.title')}</h1>
 			<p>
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -- static i18n string -->
 				{@html $_('comingSoon.text')
 					.replace(
 						'{buttonStart}',
@@ -23,7 +24,6 @@
 			<LottiePlayer
 				src="https://assets8.lottiefiles.com/packages/lf20_ffdeo4si.json"
 				background="transparent"
-				controlsLayout={['playpause']}
 				speed=".5"
 			/>
 		</div>

@@ -22,6 +22,7 @@ pre[class*='language-'] {
 	overflow: auto;
 	position: relative;
 	width: 100%;
+	box-sizing: border-box;
 }
 
 :not(pre) > code[class*='language-'],
@@ -35,85 +36,95 @@ pre[class*='language-'] {
 	white-space: normal;
 }
 
-.token.comment,
-.token.prolog,
-.token.doctype,
-.token.cdata {
+/* Long inline code (URLs, paths) may break anywhere instead of widening the page */
+:not(pre) > code {
+	overflow-wrap: anywhere;
+}
+
+/* Syntax tokens as rendered by mdsvex's highlighter (twinkleplop) */
+.tok.comment,
+.tok.prolog,
+.tok.doctype,
+.tok.cdata {
 	color: #7970a9;
 }
 
-.token.parameter {
+.tok.parameter {
 	color: #ffc97c;
 }
 
-.token.punctuation {
+.tok.punctuation {
 	color: #f2f2f2;
 }
 
-.token.namespace {
+.tok.namespace {
 	opacity: 0.8;
 }
 
-.token.property,
-.token.tag,
-.token.constant,
-.token.symbol,
-.token.deleted {
+.tok.property,
+.tok.tag_name,
+.tok.constant,
+.tok.symbol,
+.tok.deleted {
 	color: #ff80bf;
 }
 
-.token.boolean,
-.token.number {
+.tok.boolean,
+.tok.number,
+.tok.unit {
 	color: #9580ff;
 }
 
-.token.selector,
-.token.attr-name,
-.token.string,
-.token.char,
-.token.builtin,
-.token.inserted {
+.tok.selector,
+.tok.selector_class,
+.tok.selector_pseudo,
+.tok.attr_name,
+.tok.string,
+.tok.string_escape,
+.tok.char,
+.tok.builtin,
+.tok.inserted {
 	color: #ffff80;
 }
 
-.token.operator,
-.token.entity,
-.token.url,
-.token.variable {
+.tok.operator,
+.tok.entity,
+.tok.url,
+.tok.variable {
 	color: #ff80bf;
 }
 
-.token.atrule,
-.token.attr-value,
-.token.function,
-.token.class-name {
+.tok.atrule,
+.tok.attr-value,
+.tok.function,
+.tok.class_name {
 	color: #8aff80;
 }
 
-.token.keyword {
+.tok.keyword {
 	color: #ff80bf;
 }
 
-.token.regex,
-.token.important {
+.tok.regex,
+.tok.important {
 	color: #fc9867;
 }
 
-.token.important,
-.token.bold {
+.tok.important,
+.tok.bold {
 	font-weight: 700;
 }
 
-.token.italic {
+.tok.italic {
 	font-style: italic;
 }
 
-.token.entity {
+.tok.entity {
 	cursor: help;
 }
 
-.language-css .token.string,
-.style .token.string,
-.token.variable {
+pre[data-language='css' i] .tok.string,
+.style .tok.string,
+.tok.variable {
 	color: #f8f8f2;
 }
