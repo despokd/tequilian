@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Personal static site (tequilian.de): SvelteKit 3, Svelte 5 runes, mdsvex 1, SCSS. Every page is prerendered by `adapter-static` into `build/`; pushing to `main` deploys it (`.github/workflows/deploy.yml` rsyncs `build/`).
+Personal static site (tequilian.de): SvelteKit 3, Svelte 5 runes, SCSS. Every page is prerendered by `adapter-static` into `build/`; pushing to `main` deploys it (`.github/workflows/deploy.yml` rsyncs `build/`).
 
 ## Done means
 
@@ -8,15 +8,15 @@ Personal static site (tequilian.de): SvelteKit 3, Svelte 5 runes, mdsvex 1, SCSS
 
 ## Config
 
-All SvelteKit and mdsvex config lives in `vite.config.js`. SvelteKit 3 ignores `svelte.config.js`, so a new option goes into `sveltekit({...})` or `mdsvex({...})` there.
+All SvelteKit config lives in `vite.config.js`. SvelteKit 3 ignores `svelte.config.js`, so a new option goes into `sveltekit({...})` there.
 
 ## Snippets
 
-- A snippet is `src/routes/snippets/<slug>/+page.md`. Its frontmatter (`title`, `date`, `tags`, optional `preview`) feeds the template `src/lib/layout/Snippet.svelte`, the lists (`src/lib/snippets.js`), `/api/snippets.json` and the sitemap. Adding the file is the whole job.
-- Markdown is mdsvex 1 / Penguin-Flavoured Markdown: `*strong*`, `_emphasis_`. Smart punctuation is on: `--` renders as an en dash, `---` as an em dash.
-- Images go in `static/thumbnails/` and are linked with absolute paths (`/thumbnails/...`). mdsvex tries to import relative image paths and fails the build.
-- A renamed snippet keeps its old URL with a `+page.js` that calls `redirect(301, ...)`. See `snippets/css-for-ie/` for an example.
-- Code fences are highlighted at build time by twinkleplop, which emits `.tok.<name>` classes (styled in `src/scss/code.scss`). It has no PHP or VB grammar, so those fences render plain. SCSS and LESS are aliased to CSS.
+The snippets moved to https://kdomaratius.de/snippets (Directus `post` collection, `despokd/portfolio` repository). New ones are published there.
+
+- `/snippets` and every old `/snippets/<slug>` are prerendered redirect pages (`src/routes/snippets/`). Keep them: old links depend on them.
+- `src/lib/snippets.json` is the frozen metadata of the moved snippets. It feeds the redirects, the home page list and `/api/snippets.json`.
+- Slugs that differ on kdomaratius.de are mapped in `src/lib/snippets.js`.
 
 ## Components
 

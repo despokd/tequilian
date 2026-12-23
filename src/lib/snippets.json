@@ -1,0 +1,186 @@
+[
+	{
+		"meta": {
+			"title": "Colorable icons via css mask like icon fonts",
+			"date": "2026-01-05",
+			"tags": ["CSS", "Icon"]
+		},
+		"path": "/snippets/colorable-icons-via-css-mask"
+	},
+	{
+		"meta": {
+			"title": "Add a custom title separator for Yoast SEO",
+			"date": "2025-03-25",
+			"tags": ["WordPress", "SEO", "Yoast SEO", "title", "meta"]
+		},
+		"path": "/snippets/add-title-separator-for-yoast-seo"
+	},
+	{
+		"meta": {
+			"title": "Add not supported CSS to SCSS/LESS",
+			"date": "2022-12-06",
+			"tags": ["SCSS", "LESS", "CSS", "support", "dvh", "dynamic viewport"]
+		},
+		"path": "/snippets/add-not-supported-css-scss"
+	},
+	{
+		"meta": {
+			"title": "Overflow hidden for only one side",
+			"date": "2022-10-10",
+			"tags": ["CSS", "overflow", "clip-path"]
+		},
+		"path": "/snippets/overflow-hidden-on-one-side"
+	},
+	{
+		"meta": { "title": "Dynamic textareas", "date": "2022-08-27", "tags": ["JavaScript", "HTML"] },
+		"path": "/snippets/dynamic-textareas"
+	},
+	{
+		"meta": {
+			"title": "Shortcode for site tagline / description",
+			"date": "2022-08-25",
+			"tags": ["WordPress", "Shortcode", "PHP"]
+		},
+		"path": "/snippets/shortcode-site-description"
+	},
+	{
+		"meta": {
+			"title": "Get address fields from customer area user",
+			"date": "2022-08-02",
+			"tags": ["WordPress", "Customer Area", "PHP"]
+		},
+		"path": "/snippets/get-customer-area-user-address"
+	},
+	{
+		"meta": { "title": "Font face helper", "date": "2022-04-29", "tags": ["SCSS", "Fonts"] },
+		"path": "/snippets/scss-font-face-helper"
+	},
+	{
+		"meta": {
+			"title": "Update AIO Seo titles after Update from 3.x to 4.x",
+			"date": "2022-04-01",
+			"tags": ["WordPress", "SQL", "SEO"]
+		},
+		"path": "/snippets/update-aioseo-titles-after-update"
+	},
+	{
+		"meta": {
+			"title": "Redirect 301 in SvelteKit",
+			"date": "2022-03-29",
+			"tags": ["Svelte", "SvelteKit", "Redirect"]
+		},
+		"path": "/snippets/sveltekit-redirects"
+	},
+	{
+		"meta": {
+			"title": "Fix - SVG not shown in Firefox",
+			"date": "2021-12-14",
+			"tags": ["SVG", "Elementor", "WordPress", "Firefox"]
+		},
+		"path": "/snippets/fix-svg-not-shown-in-firefox-elementor"
+	},
+	{
+		"meta": {
+			"title": "Add dark mode based on system preferences in Vuetify",
+			"date": "2021-01-24",
+			"tags": ["Vue", "Vuetify", "JavaScript", "CSS"]
+		},
+		"path": "/snippets/add-dark-mode-based-on-system-preferences-in-vuetify"
+	},
+	{
+		"meta": {
+			"title": "PrestaShop: More characters for article names",
+			"date": "2020-10-01",
+			"tags": ["PrestaShop", "MySQL", "PHP"]
+		},
+		"path": "/snippets/prestashop-more-characters-for-article-name"
+	},
+	{
+		"meta": {
+			"title": "Workaround: Prestashop error on installation an error has occurred",
+			"date": "2020-09-25",
+			"tags": ["PrestaShop", "PHP"]
+		},
+		"path": "/snippets/workaround-prestashop-error-on-installation-an-error-has-occurrederror"
+	},
+	{
+		"meta": {
+			"title": "Elementor Popup Align Fix for IE",
+			"date": "2020-09-17",
+			"tags": ["elementor", "popup", "IE"]
+		},
+		"path": "/snippets/elementor-popup-align-fix-for-ie"
+	},
+	{
+		"meta": {
+			"title": "How to prevent anchor links from scrolling behind a sticky header",
+			"date": "2020-09-08",
+			"tags": ["CSS"]
+		},
+		"path": "/snippets/how-to-prevent-anchor-links-from-scrolling-behind-a-sticky-header"
+	},
+	{
+		"meta": {
+			"title": "Add target=_blank automatically to external links and more",
+			"date": "2020-08-13",
+			"tags": ["HTML", "JavaScript", "jQuery"]
+		},
+		"path": "/snippets/add-target_blank-automatically-to-external-links-and-more"
+	},
+	{
+		"meta": {
+			"title": "Ultimate Member Correct Secondary Button Link in Registration Login Form",
+			"date": "2020-05-13",
+			"tags": ["WordPress", "Ultimate Member", "PHP", "JavaScript", "jQuery"]
+		},
+		"path": "/snippets/ultimate-member-correct-secondary-button-link-in-registration-login-form"
+	},
+	{
+		"meta": {
+			"title": "Add WordPress and Ultimate Member User Role with Link",
+			"date": "2020-05-12",
+			"tags": ["WordPress", "Ultimate Member", "PHP"]
+		},
+		"path": "/snippets/add-wordpress-and-ultimate-member-user-role-with-link"
+	},
+	{
+		"meta": {
+			"title": "CSS only for Internet Explorer",
+			"date": "2020-05-05",
+			"tags": ["CSS", "HTML", "IE"]
+		},
+		"path": "/snippets/css-only-for-ie"
+	},
+	{
+		"meta": {
+			"title": "Show Classic ASP Version",
+			"date": "2019-10-14",
+			"tags": ["ASP", "Classic ASP"]
+		},
+		"path": "/snippets/show-classic-asp-version"
+	},
+	{
+		"meta": {
+			"title": "Close First Accordion Tab By Default Elementor",
+			"date": "2019-06-16",
+			"tags": ["Elementor", "JavaScript"]
+		},
+		"path": "/snippets/close-first-accordion-tab-by-default-elementor"
+	},
+	{
+		"meta": {
+			"title": "Getting a URL Parameter",
+			"date": "2019-06-12",
+			"tags": ["JavaScript", "URL", "GET"]
+		},
+		"path": "/snippets/getting-a-url-parameter"
+	},
+	{
+		"meta": {
+			"title": "Customize WordPress Login",
+			"date": "2019-03-28",
+			"tags": ["WordPress", "PHP", "CSS"]
+		},
+		"path": "/snippets/customize-wordpress-login"
+	}
+]

@@ -1,19 +1,32 @@
+import snippets from './snippets.json';
+
+/** The snippets moved here, under the same `/snippets/<slug>` paths */
+export const SNIPPETS_URL = 'https://kdomaratius.de/snippets';
+
+/** Old slugs whose post has a different slug on kdomaratius.de */
+const renamed = {
+	'css-for-ie': 'css-only-for-ie',
+	'wordpress-login-anpassen': 'customize-wordpress-login',
+	'workaround-prestashop-error-on-installation-an-error-has-occurrederror':
+		'workaround-prestashop-error-on-installation-an-error-has-occurred'
+};
+
+/** @param {string} path */
+const slugOf = (path) => path.slice('/snippets/'.length);
+
+/** Every slug that was ever published here */
+export const slugs = [
+	...new Set([...snippets.map(({ path }) => slugOf(path)), ...Object.keys(renamed)])
+];
+
+/** @param {string} slug */
+export function snippetUrl(slug) {
+	return `${SNIPPETS_URL}/${renamed[slug] ?? slug}`;
+}
+
 /**
- * Frontmatter of every snippet, newest first.
- * @returns {{ meta: Record<string, any>, path: string }[]}
+ * Metadata of the moved snippets, newest first, with their new URL.
  */
 export function getSnippets() {
-	const files = import.meta.glob('/src/routes/snippets/*/+page.md', {
-		query: '?metadata',
-		import: 'metadata',
-		eager: true
-	});
-
-	return Object.entries(files)
-		.map(([file, metadata]) => ({
-			meta: /** @type {Record<string, any>} */ (metadata),
-			// '/src/routes/snippets/<slug>/+page.md' -> '/snippets/<slug>'
-			path: file.slice('/src/routes'.length, -'/+page.md'.length)
-		}))
-		.sort((a, b) => new Date(b.meta.date).getTime() - new Date(a.meta.date).getTime());
+	return snippets.map((snippet) => ({ ...snippet, url: snippetUrl(slugOf(snippet.path)) }));
 }

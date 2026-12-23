@@ -1,5 +1,6 @@
-import { getSnippets } from '#lib/snippets.js';
+import { redirect } from '@sveltejs/kit';
+import { SNIPPETS_URL } from '#lib/snippets.js';
 
 export function load() {
-	return { snippets: getSnippets() };
+	redirect(301, SNIPPETS_URL, { external: true });
 }

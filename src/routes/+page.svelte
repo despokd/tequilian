@@ -2,6 +2,7 @@
 	import { _ } from '#lib/i18n.js';
 	import Meta from '#lib/components/Meta.svelte';
 	import Card from '#lib/components/cards/snippet.svelte';
+	import { SNIPPETS_URL } from '#lib/snippets.js';
 	import { LinkPreview } from 'svelte-link-preview';
 
 	let { data } = $props();
@@ -24,14 +25,14 @@
 				<li>
 					<Card
 						title={snippet.meta.title}
-						url={snippet.path}
+						url={snippet.url}
 						tags={snippet.meta.tags}
 						date={snippet.meta.date}
 					/>
 				</li>
 			{/each}
 			<li>
-				<a href="/snippets">More snippets</a>
+				<a href={SNIPPETS_URL}>More snippets</a>
 			</li>
 		</ul>
 	</section>
