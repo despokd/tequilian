@@ -1,12 +1,7 @@
 <script>
 	import { _ } from '#lib/i18n.js';
+	import { LINKS_URL } from '#lib/links.js';
 	import Meta from '#lib/components/Meta.svelte';
-	import { LinkPreview } from 'svelte-link-preview';
-
-	let { data } = $props();
-
-	/** @param {string} url */
-	const fetcher = async (url) => data.previews[url];
 </script>
 
 <Meta />
@@ -17,17 +12,6 @@
 	</section>
 	<section class="container links">
 		<h2>{$_('links.title')}</h2>
-
-		<ul class="grid">
-			<li>
-				<h3>Always first</h3>
-				<LinkPreview url={data.linksFirst.url} {fetcher} className="link-card" />
-			</li>
-			<li>
-				<h3>Newcomer</h3>
-				<LinkPreview url={data.linksLatest.url} {fetcher} className="link-card" />
-			</li>
-			<li><a href="/links">More usefull pages</a></li>
-		</ul>
+		<p><a href={LINKS_URL}>More usefull pages</a></p>
 	</section>
 </div>

@@ -1,6 +1,6 @@
 <script>
 	import { _ } from '#lib/i18n.js';
-	import { page } from '$app/state';
+	import { LINKS_URL } from '#lib/links.js';
 	import { showMainNav } from '#lib/components/nav/store.js';
 	import Hamburger from '#lib/components/nav/hamburger.svelte';
 </script>
@@ -9,10 +9,8 @@
 	<Hamburger />
 	<nav class={{ show: $showMainNav }}>
 		<ul>
-			<li
-				class={{ active: page.url.pathname == '/links' || page.url.pathname.includes('/links/') }}
-			>
-				<a href="/links" title={$_('header.links')}>{$_('header.links')}</a>
+			<li>
+				<a href={LINKS_URL} title={$_('header.links')}>{$_('header.links')}</a>
 			</li>
 			<li>
 				<a

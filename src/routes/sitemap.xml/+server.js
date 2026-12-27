@@ -1,7 +1,7 @@
 export const prerender = true;
 
 const website = 'https://tequilian.de';
-const pages = ['links', 'imprint', 'privacy'];
+const pages = ['imprint', 'privacy'];
 
 export function GET() {
 	return new Response(sitemap(pages), {

@@ -18,6 +18,10 @@ The snippets moved to https://kdomaratius.de/snippets (Directus `post` collectio
 - `src/lib/snippets.json` is the frozen metadata of the moved snippets. It feeds the redirects and `/api/snippets.json`. No page or menu links to the snippets.
 - Slugs that differ on kdomaratius.de are mapped in `src/lib/snippets.js`.
 
+## Links
+
+The link collection moved to https://kdomaratius.de/links (Directus `bookmarks` collection, `despokd/portfolio` repository). `/links` is a prerendered redirect page. Keep it: old links depend on it. The menu and the home page link to the new address (`src/lib/links.js`).
+
 ## Legal texts
 
 `/imprint` and `/privacy` come from the Directus singleton `global` (public, no token), shared with kdomaratius.de. Edit them there, not here. `src/lib/legal.js` reads them at build time; a missing text or an unreachable Directus fails the build on purpose. Content changes need a rebuild: the deploy workflow listens for the `content-changed` repository dispatch.
@@ -28,12 +32,6 @@ The snippets moved to https://kdomaratius.de/snippets (Directus `post` collectio
 - Import from `src/lib` as `#lib/<file>` with the extension (Node subpath import in `package.json`). SvelteKit 3 removed `$lib`.
 - Translations come from `$_` in `#lib/i18n.js` (svelte-i18n store).
 - Build-time values reach the client only through `define` in `vite.config.js` (for example `import.meta.env.GOOGLE_SITE_VERIFICATION`).
-
-## Link previews
-
-`svelte-link-preview` is an unmaintained Svelte 3 component. Its built-in proxy is dead, so it always gets a `fetcher` prop. `src/lib/link-preview.js` reads each link's Open Graph tags at build time (in `+page.server.js` loads) and falls back to the hostname. The page must not load anything from the linked sites either: `src/lib/link-images.js` downloads each preview image at build time, re-encodes it to WebP with `sharp` (the source is untrusted, so never publish its original bytes, least of all SVG) and writes it to the gitignored `static/link-previews/`. Prerendering runs after Vite has copied `static/`, so the adapter wrapper in `vite.config.js` copies that folder into the build. When a download fails, the preview gets `static/link-placeholder.svg`; `image` is never empty, because the component would then load its own placeholder from imgur.com.
-
-Previews must never be fetched in the browser: Svelte 5 turns a rejected `{#await}` with no catch block into a 500 error page.
 
 ## Styles
 
