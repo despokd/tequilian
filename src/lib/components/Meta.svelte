@@ -1,15 +1,22 @@
 <script>
+	import { page } from '$app/state';
 	import { _ } from '#lib/i18n.js';
+	import { LANGS, basePath, langOf, localize } from '#lib/lang.js';
+
+	const website = 'https://tequilian.de';
 
 	let {
 		description: pageDescription = undefined,
-		url = 'https://tequilian.de/',
+		/** German address of the main version, if this page is a variant of another one */
+		canonical = undefined,
 		title: pageTitle = undefined,
 		imageUrl = 'https://tequilian.de/social-preview.png'
 	} = $props();
 
 	const siteVerification = import.meta.env.GOOGLE_SITE_VERIFICATION;
 
+	let path = $derived(canonical ?? basePath(page.url.pathname));
+	let url = $derived(website + localize(langOf(page.params), path));
 	let description = $derived(pageDescription || $_('general.description'));
 	let title = $derived(pageTitle ? pageTitle + ' - ' + $_('general.title') : $_('general.title'));
 </script>
@@ -33,6 +40,10 @@
 	<!-- General -->
 	<title>{title}</title>
 	<meta name="description" content={description} />
+	<link rel="canonical" href={url} />
+	{#each LANGS as lang (lang)}
+		<link rel="alternate" hreflang={lang} href={website + localize(lang, path)} />
+	{/each}
 
 	<!-- Facebook -->
 	<meta property="og:url" content={url} />

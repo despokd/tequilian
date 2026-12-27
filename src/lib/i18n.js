@@ -1,63 +1,64 @@
-import { dictionary, locale, getLocaleFromNavigator, _ } from 'svelte-i18n';
+import { dictionary, locale, _ } from 'svelte-i18n';
 
-function setupI18n() {
-	dictionary.set({
-		en: {
-			id: 'en',
-			general: {
-				'title': 'Tequilian',
-				'description': 'When life gives you a lemon ask for salt and Tequilian'
-			},
-			header: {
-				home: 'Home',
-				aboutMe: 'About me',
-				links: 'Links'
-			},
-			footer: {
-				aboutMe: 'About me',
-			},
-			home: {
-				title: 'Home'
-			},
-			links: {
-				title: 'Links'
-			},
-			imprint: {
-				title: 'Imprint'
-			},
-			privacy: {
-				title: 'Privacy policy'
-			}
+dictionary.set({
+	en: {
+		general: {
+			title: 'Tequilian',
+			description: 'When life gives you a lemon, ask for salt and Tequilian',
+			claim: 'When life gives you a lemon, ask for salt and',
+			home: 'Home',
+			email: 'Email',
+			aboutMe: 'About me'
 		},
-		de: {
-			id: 'de',
-			general: {
-				'title': 'Tequilian',
-				'description': 'Wenn das Leben dir eine Zitrone gibt, frag nach Salz und Tequilian'
-			},
-			header: {
-				home: 'Start',
-				aboutMe: 'Über mich',
-				links: 'Links'
-			},
-			footer: {
-				aboutMe: 'Über mich',
-			},
-			home: {
-				title: 'Home'
-			},
-			links: {
-				title: 'Links'
-			},
-			imprint: {
-				title: 'Impressum'
-			},
-			privacy: {
-				title: 'Datenschutzerklärung'
-			}
+		bar: {
+			design: 'Design',
+			language: 'Language',
+			more: 'More',
+			privacy: 'Privacy'
+		},
+		designs: {
+			prism: 'Prism',
+			'coming-soon': 'Coming soon',
+			fiesta: 'Fiesta',
+			lime: 'Lime',
+			dark: 'Dark'
+		},
+		imprint: {
+			title: 'Imprint'
+		},
+		privacy: {
+			title: 'Privacy policy'
 		}
-	});
+	},
+	de: {
+		general: {
+			title: 'Tequilian',
+			description: 'Wenn dir das Leben eine Zitrone gibt, frag nach Salz und Tequilian',
+			claim: 'Wenn dir das Leben eine Zitrone gibt, frag nach Salz und',
+			home: 'Start',
+			email: 'E-Mail',
+			aboutMe: 'Über mich'
+		},
+		bar: {
+			design: 'Design',
+			language: 'Sprache',
+			more: 'Mehr',
+			privacy: 'Datenschutz'
+		},
+		designs: {
+			prism: 'Prisma',
+			'coming-soon': 'Coming soon',
+			fiesta: 'Fiesta',
+			lime: 'Limette',
+			dark: 'Dunkel'
+		},
+		imprint: {
+			title: 'Impressum'
+		},
+		privacy: {
+			title: 'Datenschutzerklärung'
+		}
+	}
+});
 
-	locale.set((getLocaleFromNavigator()) ? getLocaleFromNavigator() : 'de');
-}
-export { _, setupI18n };
+export { _, locale };

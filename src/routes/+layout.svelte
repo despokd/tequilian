@@ -1,19 +1,20 @@
 <script>
-	import { setupI18n } from '#lib/i18n.js';
-	import Header from '#lib/layout/Header.svelte';
-	import Footer from '#lib/layout/Footer.svelte';
+	import { page } from '$app/state';
+	import { locale } from '#lib/i18n.js';
+	import { langOf } from '#lib/lang.js';
+	import SiteBar from '#lib/layout/SiteBar.svelte';
 	import '../scss/_app.scss';
 
 	let { children } = $props();
 
-	setupI18n();
+	// The address decides the language. Effects do not run while prerendering, so set it here too
+	locale.set(langOf(page.params));
+	$effect.pre(() => {
+		const lang = langOf(page.params);
+		locale.set(lang);
+		document.documentElement.lang = lang;
+	});
 </script>
 
-<Header />
-
-<p class="h0">- - Site preview</p>
-
-<main>
-	{@render children()}
-</main>
-<Footer />
+{@render children()}
+<SiteBar />

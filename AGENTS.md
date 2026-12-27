@@ -10,6 +10,18 @@ Personal static site (tequilian.de): SvelteKit 3, Svelte 5 runes, SCSS. Every pa
 
 All SvelteKit config lives in `vite.config.js`. SvelteKit 3 ignores `svelte.config.js`, so a new option goes into `sveltekit({...})` there.
 
+## Languages
+
+The address decides the language: German at `/`, English at `/en` (optional route parameter `[[lang=lang]]`, matcher in `src/params.js`). The browser language is not used. Pages belong in `src/routes/[[lang=lang]]/`. Build internal links with `localize(lang, path)` from `src/lib/lang.js`, and add every text to both languages in `src/lib/i18n.js`.
+
+## Designs
+
+- Every home page design is an old one, rebuilt from a screenshot and listed in `src/lib/designs.js`. The first (2020) is the home page `/`, the others live at `/design/<id>`. Shared parts are in `src/lib/design/`, images in `static/design/`.
+- Designs keep their colours in dark and light mode. Only the legal pages (`(legal)` group) follow the visitor's mode.
+- `src/lib/layout/SiteBar.svelte` floats above every page: design switch, language switch, imprint, privacy policy and about me. Designs have no menu of their own, and every page keeps `--bar-space` free at its end.
+- Only `/` is in the sitemap. It is the canonical address of the other designs.
+- Fonts come from `@fontsource` packages, never from Google's servers.
+
 ## Snippets
 
 The snippets moved to https://kdomaratius.de/snippets (Directus `post` collection, `despokd/portfolio` repository). New ones are published there.
@@ -20,7 +32,7 @@ The snippets moved to https://kdomaratius.de/snippets (Directus `post` collectio
 
 ## Links
 
-The link collection moved to https://kdomaratius.de/links (Directus `bookmarks` collection, `despokd/portfolio` repository). `/links` is a prerendered redirect page. Keep it: old links depend on it. The menu and the home page link to the new address (`src/lib/links.js`).
+The link collection moved to https://kdomaratius.de/links (Directus `bookmarks` collection, `despokd/portfolio` repository). `/links` is a prerendered redirect page. Keep it: old links depend on it. No page links to it.
 
 ## Legal texts
 
