@@ -1,10 +1,14 @@
 # AGENTS.md
 
-Personal static site (tequilian.de): SvelteKit 3, Svelte 5 runes, SCSS. Every page is prerendered by `adapter-static` into `build/`; pushing to `main` deploys it (`.github/workflows/deploy.yml` rsyncs `build/`).
+Personal static site (tequilian.de) that shows its own old home page designs: SvelteKit 3, Svelte 5 runes, SCSS. Every page is prerendered by `adapter-static` into `build/`; pushing to `main` deploys it (`.github/workflows/deploy.yml` rsyncs `build/`).
 
 ## Done means
 
 `npm run build` and `npm run lint` both pass. A route that cannot prerender fails the build, so a green build also proves every page renders. Format touched files with `npx prettier --write <files>`. Formatting the whole repo rewrites files you did not touch.
+
+`npm run preview` lists the files of `build/` once at startup. Restart it after every build, or it answers 404 for the new scripts and styles.
+
+`README.md` is for people: update it when a design, a command or the release process changes.
 
 ## Config
 
@@ -12,22 +16,39 @@ All SvelteKit config lives in `vite.config.js`. SvelteKit 3 ignores `svelte.conf
 
 ## Languages
 
-The address decides the language: German at `/`, English at `/en` (optional route parameter `[[lang=lang]]`, matcher in `src/params.js`). The browser language is not used. Pages belong in `src/routes/[[lang=lang]]/`. Build internal links with `localize(lang, path)` from `src/lib/lang.js`, and add every text to both languages in `src/lib/i18n.js`.
+The address decides the language: German at `/`, English at `/en` (optional route parameter `[[lang=lang]]`, matcher in `src/params.js`). The browser language is not used.
+
+- Pages belong in `src/routes/[[lang=lang]]/`. Redirects and data routes stay outside, they have no language.
+- Every text goes into both languages in `src/lib/i18n.js`. Original slogans of a design stay as they were, with a `lang` attribute.
+- Build internal links with `localize(lang, path)` and read the language with `langOf(page.params)`, both from `src/lib/lang.js`.
+- `src/routes/+layout.svelte` sets the locale, `src/hooks.server.js` fills `%lang%` in `src/app.html`.
+- `Meta.svelte` writes the title, canonical and `hreflang` tags. Every page renders it once.
+- A new page that search engines should find also goes into `pages` in `src/routes/sitemap.xml/+server.js`.
 
 ## Designs
 
-- Every home page design is an old one, rebuilt from a screenshot and listed in `src/lib/designs.js`. The first (2020) is the home page `/`, the others live at `/design/<id>`. Shared parts are in `src/lib/design/`, images in `static/design/`.
-- Designs keep their colours in dark and light mode. Only the legal pages (`(legal)` group) follow the visitor's mode.
-- `src/lib/layout/SiteBar.svelte` floats above every page: design switch, language switch, imprint, privacy policy and about me. Designs have no menu of their own, and every page keeps `--bar-space` free at its end.
-- Only `/` is in the sitemap. It is the canonical address of the other designs.
-- Fonts come from `@fontsource` packages, never from Google's servers.
+Every home page design is an old one, rebuilt from a screenshot. `src/lib/designs.js` lists them, newest first. The first (`prism`, 2020) is the home page `src/routes/[[lang=lang]]/+page.svelte`, the others are `src/routes/[[lang=lang]]/design/<id>/+page.svelte`.
+
+To add a design:
+
+1. Create its page with `<Meta title={$_('designs.<id>')} canonical="/" />`. Only `/` is in the sitemap.
+2. Add `id`, `path` and `swatch` (the dot in the site bar) to `src/lib/designs.js`, and its name to `designs` in both languages.
+3. Put shared or traced artwork in `src/lib/design/`, images in `static/design/`.
+
+Rules for designs:
+
+- They keep their colours in dark and light mode: set a fixed `color-scheme`, and `opacity: 1` on images and SVGs, because `base.scss` dims those in dark mode. Only the legal pages (`(legal)` group) follow the visitor's mode.
+- The root element fills the window with `flex: 1` (`#svelte` is a flex column) and ends with `padding-bottom: var(--bar-space)`, so the floating bar covers nothing.
+- They have no menu of their own. `src/lib/layout/SiteBar.svelte` is on every page and holds the design switch, language switch, imprint, privacy policy and about me. It uses plain links and works without JavaScript.
+- Fonts come from `@fontsource` packages, imported in the page that uses them. Never load them from Google's servers.
+- Buttons whose target no longer exists (wallpapers, Instagram) are plain elements, not links.
 
 ## Snippets
 
 The snippets moved to https://kdomaratius.de/snippets (Directus `post` collection, `despokd/portfolio` repository). New ones are published there.
 
 - `/snippets` and every old `/snippets/<slug>` are prerendered redirect pages (`src/routes/snippets/`). Keep them: old links depend on them.
-- `src/lib/snippets.json` is the frozen metadata of the moved snippets. It feeds the redirects and `/api/snippets.json`. No page or menu links to the snippets.
+- `src/lib/snippets.json` is the frozen metadata of the moved snippets. It feeds the redirects and `/api/snippets.json`. No page links to the snippets.
 - Slugs that differ on kdomaratius.de are mapped in `src/lib/snippets.js`.
 
 ## Links
