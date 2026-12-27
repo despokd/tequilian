@@ -10,8 +10,6 @@ function setupI18n() {
 			},
 			header: {
 				home: 'Home',
-				snippets: 'Snippets',
-				imprint: 'Imprint',
 				aboutMe: 'About me',
 				links: 'Links'
 			},
@@ -20,9 +18,6 @@ function setupI18n() {
 			},
 			home: {
 				title: 'Home'
-			},
-			snippets: {
-				title: 'Snippets'
 			},
 			links: {
 				title: 'Links'
@@ -42,8 +37,6 @@ function setupI18n() {
 			},
 			header: {
 				home: 'Start',
-				snippets: 'Snippets',
-				imprint: 'Impressum',
 				aboutMe: 'Über mich',
 				links: 'Links'
 			},
@@ -52,9 +45,6 @@ function setupI18n() {
 			},
 			home: {
 				title: 'Home'
-			},
-			snippets: {
-				title: 'Snippets'
 			},
 			links: {
 				title: 'Links'

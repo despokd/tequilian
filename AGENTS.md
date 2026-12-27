@@ -15,7 +15,7 @@ All SvelteKit config lives in `vite.config.js`. SvelteKit 3 ignores `svelte.conf
 The snippets moved to https://kdomaratius.de/snippets (Directus `post` collection, `despokd/portfolio` repository). New ones are published there.
 
 - `/snippets` and every old `/snippets/<slug>` are prerendered redirect pages (`src/routes/snippets/`). Keep them: old links depend on them.
-- `src/lib/snippets.json` is the frozen metadata of the moved snippets. It feeds the redirects, the home page list and `/api/snippets.json`.
+- `src/lib/snippets.json` is the frozen metadata of the moved snippets. It feeds the redirects and `/api/snippets.json`. No page or menu links to the snippets.
 - Slugs that differ on kdomaratius.de are mapped in `src/lib/snippets.js`.
 
 ## Legal texts
