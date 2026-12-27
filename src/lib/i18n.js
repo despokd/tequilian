@@ -32,10 +32,6 @@ function setupI18n() {
 			},
 			privacy: {
 				title: 'Privacy policy'
-			},
-			comingSoon: {
-				title: 'Coming soon',
-				text: 'This page is not available yet. Come back later or {buttonStart}go back{buttonEnd}.'
 			}
 		},
 		de: {
@@ -68,10 +64,6 @@ function setupI18n() {
 			},
 			privacy: {
 				title: 'Datenschutzerklärung'
-			},
-			comingSoon: {
-				title: 'Coming soon',
-				text: 'Diese Seite ist noch nicht verfügbar. Komm später wieder oder {buttonStart}gehe zurück{buttonEnd}.'
 			}
 		}
 	});
