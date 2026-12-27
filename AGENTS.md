@@ -27,7 +27,9 @@ The snippets moved to https://kdomaratius.de/snippets (Directus `post` collectio
 
 ## Link previews
 
-`svelte-link-preview` is an unmaintained Svelte 3 component. Its built-in proxy is dead, so it always gets a `fetcher` prop. `src/lib/link-preview.js` reads each link's Open Graph tags at build time (in `+page.server.js` loads) and falls back to the hostname. Previews must never be fetched in the browser: Svelte 5 turns a rejected `{#await}` with no catch block into a 500 error page.
+`svelte-link-preview` is an unmaintained Svelte 3 component. Its built-in proxy is dead, so it always gets a `fetcher` prop. `src/lib/link-preview.js` reads each link's Open Graph tags at build time (in `+page.server.js` loads) and falls back to the hostname. The page must not load anything from the linked sites either: `src/lib/link-images.js` downloads each preview image at build time, re-encodes it to WebP with `sharp` (the source is untrusted, so never publish its original bytes, least of all SVG) and writes it to the gitignored `static/link-previews/`. Prerendering runs after Vite has copied `static/`, so the adapter wrapper in `vite.config.js` copies that folder into the build. When a download fails, the preview gets `static/link-placeholder.svg`; `image` is never empty, because the component would then load its own placeholder from imgur.com.
+
+Previews must never be fetched in the browser: Svelte 5 turns a rejected `{#await}` with no catch block into a 500 error page.
 
 ## Styles
 
