@@ -19,6 +19,10 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@fontsource/mouse-memoirs": "^6.0.0",
+		"@fontsource/pacifico": "^6.0.0",
+		"@fontsource/raleway": "^6.0.0",
+		"@fontsource/roboto": "^6.0.0",
 		"@sveltejs/adapter-static": "^4.0.2",
 		"@sveltejs/kit": "^3.7.0",
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",

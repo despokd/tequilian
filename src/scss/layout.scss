@@ -7,8 +7,25 @@ body {
 	overflow-x: hidden;
 }
 
-#svelte > main {
-	min-height: 64vh;
+:root {
+	// Free space at the end of every page for the floating site bar
+	--bar-space: 5.5rem;
+
+	@media (max-width: 40rem) {
+		--bar-space: 7.5rem;
+	}
+}
+
+// Pages fill the window
+#svelte {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+
+	> main {
+		flex: 1;
+	}
 }
 
 .container {

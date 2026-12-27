@@ -9,7 +9,7 @@ export default defineConfig({
 			adapter: adapter({ pages: 'build', assets: 'build', fallback: undefined }),
 			preprocess: vitePreprocess(),
 			prerender: {
-				entries: ['*', '/api/snippets.json', '/sitemap.xml']
+				entries: ['*', '/en', '/api/snippets.json', '/sitemap.xml']
 			}
 		})
 	],
