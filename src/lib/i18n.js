@@ -30,9 +30,8 @@ function setupI18n() {
 			imprint: {
 				title: 'Imprint'
 			},
-			comingSoon: {
-				title: 'Coming soon',
-				text: 'This page is not available yet. Come back later or {buttonStart}go back{buttonEnd}.'
+			privacy: {
+				title: 'Privacy policy'
 			}
 		},
 		de: {
@@ -63,9 +62,8 @@ function setupI18n() {
 			imprint: {
 				title: 'Impressum'
 			},
-			comingSoon: {
-				title: 'Coming soon',
-				text: 'Diese Seite ist noch nicht verfügbar. Komm später wieder oder {buttonStart}gehe zurück{buttonEnd}.'
+			privacy: {
+				title: 'Datenschutzerklärung'
 			}
 		}
 	});

@@ -18,6 +18,10 @@ The snippets moved to https://kdomaratius.de/snippets (Directus `post` collectio
 - `src/lib/snippets.json` is the frozen metadata of the moved snippets. It feeds the redirects, the home page list and `/api/snippets.json`.
 - Slugs that differ on kdomaratius.de are mapped in `src/lib/snippets.js`.
 
+## Legal texts
+
+`/imprint` and `/privacy` come from the Directus singleton `global` (public, no token), shared with kdomaratius.de. Edit them there, not here. `src/lib/legal.js` reads them at build time; a missing text or an unreachable Directus fails the build on purpose. Content changes need a rebuild: the deploy workflow listens for the `content-changed` repository dispatch.
+
 ## Components
 
 - Write runes: `$props`, `$state`, `$derived`, `onclick`, `{@render children()}`, `class={{ active: ... }}` and `page` from `$app/state`. SvelteKit 3 removed `$app/stores`.
