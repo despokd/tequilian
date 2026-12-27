@@ -3,7 +3,7 @@
 
 	import { formatDate, tagPreview } from '#lib/snippet-meta.js';
 
-	let { preview = null, title = 'TBA', url = 'coming-soon', tags = [], date = 'now' } = $props();
+	let { preview = null, title = 'TBA', url, tags = [], date = 'now' } = $props();
 
 	let parsedDate = $derived(new Date(date));
 	let dateFormatted = $derived(formatDate(parsedDate, $_('id')));
