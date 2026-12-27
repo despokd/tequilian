@@ -30,6 +30,9 @@ function setupI18n() {
 			imprint: {
 				title: 'Imprint'
 			},
+			privacy: {
+				title: 'Privacy policy'
+			},
 			comingSoon: {
 				title: 'Coming soon',
 				text: 'This page is not available yet. Come back later or {buttonStart}go back{buttonEnd}.'
@@ -62,6 +65,9 @@ function setupI18n() {
 			},
 			imprint: {
 				title: 'Impressum'
+			},
+			privacy: {
+				title: 'Datenschutzerklärung'
 			},
 			comingSoon: {
 				title: 'Coming soon',
