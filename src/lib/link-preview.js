@@ -1,4 +1,9 @@
-/** @typedef {{ title: string, description: string, image: string | null, siteName: string | null, hostname: string }} LinkMetadata */
+import { copyImage } from './link-images.js';
+
+/** @typedef {{ title: string, description: string, image: string, siteName: string | null, hostname: string }} LinkMetadata */
+
+/** Always set an image: without one, `svelte-link-preview` loads a placeholder from imgur.com */
+const PLACEHOLDER = '/link-placeholder.svg';
 
 /** One lookup per URL and build: the home page and /links share previews */
 /** @type {Map<string, Promise<LinkMetadata>>} */
@@ -7,7 +12,8 @@ const cache = new Map();
 /**
  * Link preview metadata in the shape `svelte-link-preview` renders, read from the
  * page's Open Graph / meta tags. Runs at build time (the pages are prerendered),
- * so visitors never request the linked sites. Falls back to the hostname.
+ * so visitors never request the linked sites. Images are copied into the site.
+ * Falls back to the hostname and a placeholder image.
  * @param {typeof fetch} fetch
  * @param {string} url
  * @returns {Promise<LinkMetadata>}
@@ -28,7 +34,13 @@ export function fetchLinkMetadata(fetch, url) {
  */
 async function lookup(fetch, url) {
 	const hostname = new URL(url).hostname;
-	const fallback = { title: hostname, description: '', image: null, siteName: null, hostname };
+	const fallback = {
+		title: hostname,
+		description: '',
+		image: PLACEHOLDER,
+		siteName: null,
+		hostname
+	};
 
 	try {
 		const res = await fetch(url, {
@@ -44,13 +56,22 @@ async function lookup(fetch, url) {
 		return {
 			title: meta['og:title'] || meta['twitter:title'] || readTitle(html) || hostname,
 			description: meta['og:description'] || meta['twitter:description'] || meta.description || '',
-			image: image ? new URL(image, res.url).href : null,
+			image: (image && (await copyImage(fetch, resolveUrl(image, res.url)))) || PLACEHOLDER,
 			siteName: meta['og:site_name'] || null,
 			hostname
 		};
 	} catch {
 		return fallback;
 	}
+}
+
+/**
+ * A malformed image URL must not discard the rest of the metadata.
+ * @param {string} url
+ * @param {string} base
+ */
+function resolveUrl(url, base) {
+	return URL.parse(url, base)?.href ?? '';
 }
 
 /** @param {string} html */
