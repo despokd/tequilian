@@ -1,38 +1,48 @@
 # [Tequilian](https://tequilian.de)
 
-Personal website for fun and sharing
+Personal website for fun and sharing. It is a small museum of its own old home pages: pick one with the coloured dots in the bar at the bottom.
 
-![social preview](static/social-preview.png)
+![The 2020 design: white Tequilian lettering on black with a colourful glass shape](static/social-preview.png)
 
-## TODO
+## Designs
 
-- [ ] general styling
-- [ ] a11y improvements
-- [ ] blog excerpt
-- [ ] blog meta tags
-- [x] blog titles
-- [ ] blog preview images
-- [ ] link previews
-- [ ] fetch github projects
-- [ ] add target blank and rel noopener to external links to snippets
+Each design is rebuilt from an old screenshot or image.
 
-## Developing
+| Design                                                    | From |
+| --------------------------------------------------------- | ---- |
+| [Prism](https://tequilian.de/en) (home page)              | 2020 |
+| [Coming soon](https://tequilian.de/en/design/coming-soon) | 2019 |
+| [Fiesta](https://tequilian.de/en/design/fiesta)           | 2017 |
+| [Lime](https://tequilian.de/en/design/lime)               | 2017 |
+| [Dark](https://tequilian.de/en/design/dark)               | 2017 |
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+The site is in German at [tequilian.de](https://tequilian.de) and in English at [tequilian.de/en](https://tequilian.de/en).
+
+Looking for the snippets or the link collection? They moved to [kdomaratius.de/snippets](https://kdomaratius.de/snippets) and [kdomaratius.de/links](https://kdomaratius.de/links). Old addresses redirect there.
+
+## Development
+
+Built with [SvelteKit](https://svelte.dev/docs/kit) as a static site. You need Node.js 22.17 or newer.
 
 ```bash
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+| Command           | What it does                                      |
+| ----------------- | ------------------------------------------------- |
+| `npm run dev`     | Starts the development server                     |
+| `npm run build`   | Builds the site into `build/`                     |
+| `npm run preview` | Serves the built site, to check it before release |
+| `npm run lint`    | Checks the code with ESLint                       |
 
-Before creating a production version of your app, install an [adapter](https://kit.svelte.dev/docs#adapters) for your target environment. Then:
+The build needs an internet connection, because it loads the imprint and privacy policy from the CMS of kdomaratius.de.
 
-```bash
-npm run build
-```
+## Release
 
-> You can preview the built app with `npm run preview`, regardless of whether you installed an adapter. This should _not_ be used to serve your app in production.
+Every push to `main` builds the site and puts it online.
+
+## More
+
+- [AGENTS.md](AGENTS.md) explains the code in detail. It is written for coding agents, but helps people too.
+- The code is under the [MIT License](LICENSE).
