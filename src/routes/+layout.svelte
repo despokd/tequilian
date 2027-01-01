@@ -1,9 +1,11 @@
 <script>
+	import '@despokd/kd-design-system/base.css';
+	import '@despokd/kd-design-system/fonts.css';
 	import { page } from '$app/state';
 	import { locale } from '#lib/i18n.js';
 	import { langOf } from '#lib/lang.js';
 	import SiteBar from '#lib/layout/SiteBar.svelte';
-	import '../scss/_app.scss';
+	import '../app.css';
 
 	let { children } = $props();
 

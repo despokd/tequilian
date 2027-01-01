@@ -1,11 +1,11 @@
 <script>
 	import { _ } from '#lib/i18n.js';
 	import Meta from '#lib/components/Meta.svelte';
-	import LegalText from '#lib/components/legal-text.svelte';
+	import LegalText from '#lib/components/LegalText.svelte';
 
 	let { data } = $props();
 </script>
 
-<Meta title={$_('privacy.title')} />
+<Meta title={$_('privacy.title')} themed />
 
-<LegalText text={data.text} />
+<LegalText title={$_('privacy.title')} text={data.text} />

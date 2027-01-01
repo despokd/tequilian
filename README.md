@@ -1,6 +1,6 @@
 # [Tequilian](https://tequilian.de)
 
-Personal website for fun and sharing. It is a small museum of its own old home pages: pick one with the coloured dots in the bar at the bottom.
+Personal website for fun and sharing. It is a small museum of its own old home pages: pick one with the coloured squares in the bar at the bottom.
 
 ![The 2020 design: white Tequilian lettering on black with a colourful glass shape](static/social-preview.png)
 
@@ -22,7 +22,7 @@ Looking for the snippets or the link collection? They moved to [kdomaratius.de/s
 
 ## Development
 
-Built with [SvelteKit](https://svelte.dev/docs/kit) as a static site. You need Node.js 22.17 or newer.
+Built with [SvelteKit](https://svelte.dev/docs/kit) as a static site, with the [KD design system](https://components.kdomaratius.de) for the bar, imprint and privacy policy. You need Node.js 22.17 or newer.
 
 ```bash
 npm install

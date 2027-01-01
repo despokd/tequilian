@@ -1,4 +1,5 @@
 <script>
+	import { FloatingBar, Link, ThemeSwitch } from '@despokd/kd-design-system-svelte';
 	import { page } from '$app/state';
 	import { _ } from '#lib/i18n.js';
 	import { designs } from '#lib/designs.js';
@@ -7,11 +8,16 @@
 
 	let lang = $derived(langOf(page.params));
 	let path = $derived(basePath(page.url.pathname));
+	let themes = $derived({
+		system: $_('theme.system'),
+		dark: $_('theme.dark'),
+		light: $_('theme.light')
+	});
 </script>
 
-<!-- Floats above every page, whatever its design. Plain links, so it also works without
-     JavaScript. Pages keep `--bar-space` free at their end (layout.scss) -->
-<div class="site-bar">
+<!-- Floats above every page, whatever its design. Design and language are plain links, so they
+     also work without JavaScript. Pages keep `--bar-space` free at their end (app.css) -->
+<FloatingBar role="region" aria-label={$_('bar.label')}>
 	<nav class="designs" aria-label={$_('bar.design')}>
 		{#each designs as { id, path: target, swatch } (id)}
 			<a
@@ -25,128 +31,74 @@
 			</a>
 		{/each}
 	</nav>
-	<nav class="languages" aria-label={$_('bar.language')}>
+	<nav aria-label={$_('bar.language')}>
 		{#each LANGS as option (option)}
-			<a
+			<Link
 				href={localize(option, path)}
 				hreflang={option}
 				lang={option}
-				aria-label={option === 'de' ? 'Deutsch' : 'English'}
-				aria-current={option === lang ? 'page' : undefined}
+				aria-label={option === 'de' ? 'DE, Deutsch' : 'EN, English'}
+				current={option === lang}
+				standalone
 				data-sveltekit-noscroll
 			>
 				{option.toUpperCase()}
-			</a>
+			</Link>
 		{/each}
 	</nav>
-	<nav class="more" aria-label={$_('bar.more')}>
-		<a href={localize(lang, '/imprint')} aria-current={path === '/imprint' ? 'page' : undefined}>
+	<ThemeSwitch label={$_('theme.label')} labels={themes} variant="dropdown" minimal />
+	<nav aria-label={$_('bar.more')}>
+		<Link href={localize(lang, '/imprint')} current={path === '/imprint'} standalone>
 			{$_('imprint.title')}
-		</a>
-		<a href={localize(lang, '/privacy')} aria-current={path === '/privacy' ? 'page' : undefined}>
+		</Link>
+		<Link href={localize(lang, '/privacy')} current={path === '/privacy'} standalone>
 			{$_('bar.privacy')}
-		</a>
-		<a href={aboutUrl(lang)} target="_blank" rel="noreferrer">{$_('general.aboutMe')}</a>
+		</Link>
+		<Link href={aboutUrl(lang)} target="_blank" newTabLabel={$_('bar.newTab')} standalone>
+			{$_('general.aboutMe')}
+		</Link>
 	</nav>
-</div>
+</FloatingBar>
 
-<style lang="scss">
-	@use '../../scss/variables' as *;
-
-	// Fixed colours: the bar looks the same above every design
-	.site-bar {
-		position: fixed;
-		bottom: calc(1rem + env(safe-area-inset-bottom));
-		left: 50%;
-		z-index: $level-3;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: center;
-		gap: 0.25rem 1.25rem;
-		box-sizing: border-box;
-		width: max-content;
-		max-width: calc(100vw - 1.5rem);
-		padding: 0.4rem 1.1rem;
-		font-family: system-ui, sans-serif;
-		font-size: 0.85rem;
-		border: 1px solid rgba(255, 255, 255, 0.16);
-		border-radius: 1.6rem;
-		background-color: rgba(24, 24, 27, 0.82);
-		box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.3);
-		backdrop-filter: blur(14px) saturate(1.4);
-		transform: translateX(-50%);
-	}
-
+<style>
 	nav {
 		display: flex;
-		align-items: center;
-	}
-
-	a {
-		border-radius: 1rem;
-		color: #c9c9ce;
-		transition: $transition;
-
-		&:hover,
-		&[aria-current] {
-			color: #fff;
-		}
-
-		&:focus-visible {
-			outline: 2px solid #fff;
-		}
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0 var(--kd-space-2);
 	}
 
 	.designs {
-		margin-inline: -0.3rem;
-
-		a {
-			padding: 0.4rem;
-		}
-
-		span {
-			display: block;
-			width: 1.15rem;
-			height: 1.15rem;
-			border-radius: 50%;
-			box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
-			transition: $transition;
-		}
-
-		a:hover span {
-			transform: scale(1.15);
-		}
-
-		[aria-current] span {
-			box-shadow:
-				0 0 0 2px #18181b,
-				0 0 0 4px #fff;
-		}
+		gap: 0;
 	}
 
-	.languages {
-		padding: 2px;
-		border-radius: 1rem;
-		background-color: rgba(255, 255, 255, 0.1);
-
-		a {
-			padding: 0.25rem 0.6rem;
-			font-size: 0.75rem;
-			font-weight: 600;
-		}
-
-		[aria-current] {
-			color: #18181b;
-			background-color: #fff;
-		}
+	/* A sample of each design. Its colours belong to the design, not to KD */
+	.designs a {
+		display: grid;
+		place-items: center;
+		width: var(--kd-control);
+		height: var(--kd-control);
 	}
 
-	.more {
-		gap: 1rem;
+	.designs a:focus-visible {
+		outline: 3px solid var(--kd-focus);
+		outline-offset: -3px;
+	}
 
-		a {
-			padding-block: 0.35rem;
-		}
+	.designs span {
+		box-sizing: border-box;
+		width: 20px;
+		height: 20px;
+		border: 1px solid var(--kd-text-muted);
+	}
+
+	.designs a:hover span {
+		outline: 2px solid var(--kd-text-muted);
+		outline-offset: 2px;
+	}
+
+	.designs [aria-current] span {
+		outline: 2px solid var(--kd-text);
+		outline-offset: 3px;
 	}
 </style>

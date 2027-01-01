@@ -1,5 +1,5 @@
 <script>
-	import '@fontsource/pacifico/latin-400.css';
+	import { AppHeader } from '@despokd/kd-design-system-svelte';
 	import { page } from '$app/state';
 	import { _ } from '#lib/i18n.js';
 	import { langOf, localize } from '#lib/lang.js';
@@ -7,31 +7,24 @@
 	let { children } = $props();
 </script>
 
-<header class="container">
-	<a href={localize(langOf(page.params), '/')} title={$_('general.home')}>Tequilian</a>
-</header>
+<div class="kd page">
+	<AppHeader homeHref={localize(langOf(page.params), '/')} skipLabel={$_('bar.skip')} minimal>
+		Tequilian
+	</AppHeader>
 
-<main>
-	{@render children()}
-</main>
+	<main id="main" tabindex="-1">
+		{@render children()}
+	</main>
+</div>
 
-<style lang="scss">
-	@use '../../../scss/abstract' as *;
-
-	header {
-		box-sizing: border-box;
-		width: 100%;
-		padding-block: 1rem;
-	}
-
-	a {
-		width: fit-content;
-		font-family: Pacifico, cursive;
-		font-size: 1.75rem;
-		color: color('text');
+<style>
+	.page {
+		flex: 1;
 	}
 
 	main {
-		padding-bottom: var(--bar-space);
+		max-width: 68ch;
+		margin-inline: auto;
+		padding: var(--kd-space-4) var(--kd-space-3) var(--bar-space);
 	}
 </style>
