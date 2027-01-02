@@ -17,7 +17,7 @@ body {
 	--bar-space: 5.5rem;
 }
 
-@media (max-width: 50rem) {
+@media (max-width: 54rem) {
 	:root {
 		--bar-space: 8rem;
 	}
@@ -26,6 +26,12 @@ body {
 @media (max-width: 30rem) {
 	:root {
 		--bar-space: 10.5rem;
+	}
+}
+
+@media (max-width: 22rem) {
+	:root {
+		--bar-space: 13rem;
 	}
 }
 
