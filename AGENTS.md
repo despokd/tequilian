@@ -20,7 +20,7 @@ The address decides the language: German at `/`, English at `/en` (optional rout
 
 - Pages belong in `src/routes/[[lang=lang]]/`. Redirects and data routes stay outside, they have no language.
 - Every text goes into both languages in `src/lib/i18n.js`. Original slogans of a design stay as they were, with a `lang` attribute.
-- Build internal links with `localize(lang, path)` and read the language with `langOf(page.params)`, both from `src/lib/lang.js`.
+- Build internal links with `localize(lang, path)` and read the language with `langOf(page.params)`, or `langOfPath(page.url.pathname)` where an unknown address is possible. All come from `src/lib/lang.js`.
 - `src/routes/+layout.svelte` sets the locale, `src/hooks.server.js` fills `%lang%` in `src/app.html`.
 - `Meta.svelte` writes the title, canonical and `hreflang` tags. Every page renders it once.
 - A new page that search engines should find also goes into `pages` in `src/routes/sitemap.xml/+server.js`.
@@ -37,7 +37,7 @@ To add a design:
 
 Rules for designs:
 
-- They keep their colours in dark and light mode: set a fixed `color-scheme`, and no KD components or `--kd-*` tokens. The theme switch changes only the floating bar and the legal pages (`(legal)` group).
+- They keep their colours in dark and light mode: set a fixed `color-scheme`, and no KD components or `--kd-*` tokens. The theme switch changes only the floating bar and the legal pages (`(legal)` group) and the 404 page.
 - The root element fills the window with `flex: 1` (`#svelte` is a flex column) and ends with `padding-bottom: var(--bar-space)`, so the floating bar covers nothing.
 - They have no menu of their own. `src/lib/layout/SiteBar.svelte` is on every page and holds the design switch, language switch, theme switch, imprint, privacy policy and about me. The designs are plain links. Language and theme are two KD switches of the same kind, which need JavaScript and hide without it; links in a `noscript` then replace the language switch.
 - Fonts come from `@fontsource` packages, imported in the page that uses them. Never load them from Google's servers.
@@ -70,7 +70,10 @@ The link collection moved to https://kdomaratius.de/links (Directus `bookmarks` 
 
 - The floating bar and the legal pages come from KD, through its Svelte package. Add layout only, in scoped `<style>` blocks with `--kd-space-*`. When a look is missing, extend the component in KD. The samples of the designs in the bar are the exception.
 - `src/app.css` holds the page frame and `--bar-space`. When the bar gets a new entry, check its height on a phone and adjust `--bar-space`.
-- KD's class `kd` sets font and background. It stands on the legal layout and never on `body`, where the designs would inherit it.
+- `src/lib/layout/KdPage.svelte` is the frame of every page that is not a design: legal pages and the 404 page. It carries KD's class `kd` (font, background), which never goes on `body`, where the designs would inherit it.
+- `src/lib/layout/reset.scss` limits KD's `reset.css` to that frame, because the designs rely on the browser's own margins and sizes. Never import `reset.css` globally.
+- The note about the inspiration in that frame speaks of "this page" on purpose: it is not true for the designs.
+- `src/routes/+error.svelte` is the page for unknown addresses. The build writes it as `404.html`; the web server has to name that file as its error page.
 - `src/hooks.server.js` inlines KD's `theme-init.js` at `%theme-init%` in `src/app.html`, so the stored theme (`localStorage`, key `kd-theme`) applies before the first paint.
 - Keep `@despokd/kd-design-system` and `@despokd/kd-design-system-svelte` on the same version.
 - The designs are written in SCSS and bring all their styles themselves. To prove that a change leaves them alone, compare screenshots with the bar hidden.

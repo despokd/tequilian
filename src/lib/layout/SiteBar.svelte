@@ -4,10 +4,10 @@
 	import { page } from '$app/state';
 	import { _ } from '#lib/i18n.js';
 	import { designs } from '#lib/designs.js';
-	import { LANGUAGES, basePath, langOf, localize } from '#lib/lang.js';
+	import { LANGUAGES, basePath, langOfPath, localize } from '#lib/lang.js';
 	import { aboutUrl } from '#lib/links.js';
 
-	let lang = $derived(langOf(page.params));
+	let lang = $derived(langOfPath(page.url.pathname));
 	let path = $derived(basePath(page.url.pathname));
 	let themes = $derived({
 		system: $_('theme.system'),
