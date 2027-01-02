@@ -48,7 +48,6 @@
 
 		:global(svg) {
 			display: block;
-			opacity: 1;
 		}
 	}
 
@@ -64,6 +63,7 @@
 	}
 
 	h1 {
+		width: 100%;
 		margin: 0;
 		font-family: 'Mouse Memoirs', Impact, sans-serif;
 		font-size: clamp(3.4rem, 17vw, 8rem);

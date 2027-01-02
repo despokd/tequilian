@@ -11,10 +11,19 @@ dictionary.set({
 			aboutMe: 'About me'
 		},
 		bar: {
+			label: 'Site options',
 			design: 'Design',
 			language: 'Language',
 			more: 'More',
-			privacy: 'Privacy'
+			privacy: 'Privacy',
+			newTab: '(opens in a new tab)',
+			skip: 'Skip to content'
+		},
+		theme: {
+			label: 'Colour scheme',
+			system: 'System',
+			dark: 'Dark',
+			light: 'Light'
 		},
 		designs: {
 			prism: 'Prism',
@@ -40,10 +49,19 @@ dictionary.set({
 			aboutMe: 'Über mich'
 		},
 		bar: {
+			label: 'Website-Optionen',
 			design: 'Design',
 			language: 'Sprache',
 			more: 'Mehr',
-			privacy: 'Datenschutz'
+			privacy: 'Datenschutz',
+			newTab: '(öffnet einen neuen Tab)',
+			skip: 'Zum Inhalt springen'
+		},
+		theme: {
+			label: 'Farbschema',
+			system: 'System',
+			dark: 'Dunkel',
+			light: 'Hell'
 		},
 		designs: {
 			prism: 'Prisma',

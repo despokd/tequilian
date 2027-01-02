@@ -104,6 +104,8 @@
 		align-items: center;
 		gap: 0.6rem;
 		color: inherit;
+		text-decoration: none;
+		transition: 0.3s ease-in-out;
 
 		&:hover,
 		&:focus-visible {
@@ -114,7 +116,6 @@
 
 	svg {
 		width: 1.05rem;
-		opacity: 1;
 		fill: currentColor;
 	}
 </style>

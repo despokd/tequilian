@@ -35,7 +35,6 @@
 
 		:global(svg) {
 			display: block;
-			opacity: 1;
 		}
 	}
 

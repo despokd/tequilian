@@ -1,4 +1,6 @@
 <script>
+	import { getTheme, setTheme } from '@despokd/kd-design-system/shared';
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { _ } from '#lib/i18n.js';
 	import { LANGS, basePath, langOf, localize } from '#lib/lang.js';
@@ -10,10 +12,17 @@
 		/** German address of the main version, if this page is a variant of another one */
 		canonical = undefined,
 		title: pageTitle = undefined,
+		/** The page follows the theme switch, and so does the colour of the browser bar */
+		themed = false,
 		imageUrl = 'https://tequilian.de/social-preview.png'
 	} = $props();
 
 	const siteVerification = import.meta.env.GOOGLE_SITE_VERIFICATION;
+
+	// Tags added by a navigation do not know a stored theme yet
+	onMount(() => {
+		if (themed) setTheme(getTheme());
+	});
 
 	let path = $derived(canonical ?? basePath(page.url.pathname));
 	let url = $derived(website + localize(langOf(page.params), path));
@@ -35,7 +44,13 @@
 	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#1d1e20" />
 	<meta name="msapplication-TileColor" content="#9f00a7" />
-	<meta name="theme-color" content="#1d1e20" />
+	{#if themed}
+		<!-- `--kd-surface`. The theme switch picks one of the two -->
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3ec" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050505" />
+	{:else}
+		<meta name="theme-color" content="#1d1e20" />
+	{/if}
 
 	<!-- General -->
 	<title>{title}</title>

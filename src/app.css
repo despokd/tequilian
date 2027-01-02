@@ -1,0 +1,38 @@
+/* Page frame. Everything visible comes from KD or from the design of a page. */
+html {
+	scroll-behavior: smooth;
+	overscroll-behavior: none;
+	/* The floating bar must not cover what has the focus */
+	scroll-padding-bottom: var(--bar-space);
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	overflow-x: hidden;
+}
+
+:root {
+	/* Free space at the end of every page for the floating bar */
+	--bar-space: 5.5rem;
+}
+
+@media (max-width: 50rem) {
+	:root {
+		--bar-space: 8rem;
+	}
+}
+
+@media (max-width: 30rem) {
+	:root {
+		--bar-space: 10.5rem;
+	}
+}
+
+/* Pages fill the window */
+#svelte {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+}

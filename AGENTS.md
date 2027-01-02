@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Personal static site (tequilian.de) that shows its own old home page designs: SvelteKit 3, Svelte 5 runes, SCSS. Every page is prerendered by `adapter-static` into `build/`; pushing to `main` deploys it (`.github/workflows/deploy.yml` rsyncs `build/`).
+Personal static site (tequilian.de) that shows its own old home page designs: SvelteKit 3, Svelte 5 runes, the [KD design system](https://components.kdomaratius.de) for everything around the designs. Every page is prerendered by `adapter-static` into `build/`; pushing to `main` deploys it (`.github/workflows/deploy.yml` rsyncs `build/`).
 
 ## Done means
 
@@ -37,9 +37,9 @@ To add a design:
 
 Rules for designs:
 
-- They keep their colours in dark and light mode: set a fixed `color-scheme`, and `opacity: 1` on images and SVGs, because `base.scss` dims those in dark mode. Only the legal pages (`(legal)` group) follow the visitor's mode.
+- They keep their colours in dark and light mode: set a fixed `color-scheme`, and no KD components or `--kd-*` tokens. The theme switch changes only the floating bar and the legal pages (`(legal)` group).
 - The root element fills the window with `flex: 1` (`#svelte` is a flex column) and ends with `padding-bottom: var(--bar-space)`, so the floating bar covers nothing.
-- They have no menu of their own. `src/lib/layout/SiteBar.svelte` is on every page and holds the design switch, language switch, imprint, privacy policy and about me. It uses plain links and works without JavaScript.
+- They have no menu of their own. `src/lib/layout/SiteBar.svelte` is on every page and holds the design switch, language switch, theme switch, imprint, privacy policy and about me. Design and language are plain links and work without JavaScript; the theme switch needs it and hides without.
 - Fonts come from `@fontsource` packages, imported in the page that uses them. Never load them from Google's servers.
 - Buttons whose target no longer exists (wallpapers, Instagram) are plain elements, not links.
 
@@ -68,4 +68,9 @@ The link collection moved to https://kdomaratius.de/links (Directus `bookmarks` 
 
 ## Styles
 
-SCSS modules use `@use` (with `as *` for `abstract` and `variables`) and the `sass:color` functions. `color('name')` in `abstract.scss` reads the CSS colour variables that `define-color` sets up in `base.scss`.
+- The floating bar and the legal pages come from KD, through its Svelte package. Add layout only, in scoped `<style>` blocks with `--kd-space-*`. When a look is missing, extend the component in KD. The samples of the designs in the bar are the exception.
+- `src/app.css` holds the page frame and `--bar-space`. When the bar gets a new entry, check its height on a phone and adjust `--bar-space`.
+- KD's class `kd` sets font and background. It stands on the legal layout and never on `body`, where the designs would inherit it.
+- `src/hooks.server.js` inlines KD's `theme-init.js` at `%theme-init%` in `src/app.html`, so the stored theme (`localStorage`, key `kd-theme`) applies before the first paint.
+- Keep `@despokd/kd-design-system` and `@despokd/kd-design-system-svelte` on the same version.
+- The designs are written in SCSS and bring all their styles themselves. To prove that a change leaves them alone, compare screenshots with the bar hidden.
