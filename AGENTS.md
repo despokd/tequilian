@@ -73,7 +73,7 @@ The link collection moved to https://kdomaratius.de/links (Directus `bookmarks` 
 - `src/lib/layout/KdPage.svelte` is the frame of every page that is not a design: legal pages and the 404 page. It carries KD's class `kd` (font, background), which never goes on `body`, where the designs would inherit it.
 - `src/lib/layout/reset.scss` limits KD's `reset.css` to that frame, because the designs rely on the browser's own margins and sizes. Never import `reset.css` globally.
 - The note about the inspiration in that frame speaks of "this page" on purpose: it is not true for the designs.
-- `src/routes/+error.svelte` is the page for unknown addresses. The build writes it as `404.html`; the web server has to name that file as its error page.
+- `src/routes/+error.svelte` is the page for unknown addresses. The build writes it as `404.html`; the web server has to send that file for them (`error_page 404 /404.html` in nginx, as for linky.kdomaratius.de).
 - `src/hooks.server.js` inlines KD's `theme-init.js` at `%theme-init%` in `src/app.html`, so the stored theme (`localStorage`, key `kd-theme`) applies before the first paint.
 - Keep `@despokd/kd-design-system` and `@despokd/kd-design-system-svelte` on the same version.
 - The designs are written in SCSS and bring all their styles themselves. To prove that a change leaves them alone, compare screenshots with the bar hidden.

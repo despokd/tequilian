@@ -16,8 +16,12 @@
 	});
 
 	/** Opens the same page in another language. @param {string | undefined} value */
-	const chooseLanguage = (value) =>
-		goto(localize(value === 'en' ? 'en' : 'de', path), { noScroll: true, keepFocus: true });
+	function chooseLanguage(value) {
+		const target = localize(value === 'en' ? 'en' : 'de', path);
+		// An unknown address has no route, and `goto` opens only those
+		if (page.route.id === null) location.assign(target);
+		else goto(target, { noScroll: true, keepFocus: true });
+	}
 </script>
 
 <!-- Floats above every page, whatever its design. The designs are plain links. The
