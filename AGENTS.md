@@ -39,7 +39,7 @@ Rules for designs:
 
 - They keep their colours in dark and light mode: set a fixed `color-scheme`, and no KD components or `--kd-*` tokens. The theme switch changes only the floating bar and the legal pages (`(legal)` group).
 - The root element fills the window with `flex: 1` (`#svelte` is a flex column) and ends with `padding-bottom: var(--bar-space)`, so the floating bar covers nothing.
-- They have no menu of their own. `src/lib/layout/SiteBar.svelte` is on every page and holds the design switch, language switch, theme switch, imprint, privacy policy and about me. Design and language are plain links and work without JavaScript; the theme switch needs it and hides without.
+- They have no menu of their own. `src/lib/layout/SiteBar.svelte` is on every page and holds the design switch, language switch, theme switch, imprint, privacy policy and about me. The designs are plain links. Language and theme are two KD switches of the same kind, which need JavaScript and hide without it; links in a `noscript` then replace the language switch.
 - Fonts come from `@fontsource` packages, imported in the page that uses them. Never load them from Google's servers.
 - Buttons whose target no longer exists (wallpapers, Instagram) are plain elements, not links.
 
