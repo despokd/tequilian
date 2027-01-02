@@ -1,0 +1,6 @@
+@use 'sass:meta';
+
+// Only inside KD's pages. The designs keep the styles of the browser, which they were built on.
+@scope (.kd) {
+	@include meta.load-css('@despokd/kd-design-system/reset.css');
+}

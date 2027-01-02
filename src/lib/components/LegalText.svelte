@@ -1,7 +1,8 @@
 <script>
-	import { Article, Title } from '@despokd/kd-design-system-svelte';
+	import { Article, Breadcrumb, Title } from '@despokd/kd-design-system-svelte';
 	import { page } from '$app/state';
-	import { langOf } from '#lib/lang.js';
+	import { _ } from '#lib/i18n.js';
+	import { langOf, localize } from '#lib/lang.js';
 
 	/** @type {{ title: string, text: { de: string, en: string } }} `text` is rich text from Directus */
 	let { title, text } = $props();
@@ -11,6 +12,13 @@
 </script>
 
 <div>
+	<Breadcrumb
+		label={$_('breadcrumb.label')}
+		items={[
+			{ label: $_('general.home'), href: localize(langOf(page.params), '/') },
+			{ label: title }
+		]}
+	/>
 	<Title level={1}>{title}</Title>
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- own content, read from Directus at build time -->
 	<Article>{@html html}</Article>

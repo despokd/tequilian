@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	plugins: [
 		sveltekit({
-			adapter: adapter({ pages: 'build', assets: 'build', fallback: undefined }),
+			adapter: adapter({ pages: 'build', assets: 'build', fallback: '404.html' }),
 			preprocess: vitePreprocess(),
 			prerender: {
 				entries: ['*', '/en', '/api/snippets.json', '/sitemap.xml']

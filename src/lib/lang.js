@@ -20,6 +20,13 @@ export const LANGUAGES = [
 export const langOf = (params) => (params.lang === 'en' ? 'en' : 'de');
 
 /**
+ * Language of an address, also of one without a page.
+ * @param {string} pathname
+ * @returns {Lang}
+ */
+export const langOfPath = (pathname) => (/^\/en(\/|$)/.test(pathname) ? 'en' : 'de');
+
+/**
  * Address of a page in a language: German lives at `/`, English at `/en`.
  * @param {Lang} lang
  * @param {string} path address of the German page
